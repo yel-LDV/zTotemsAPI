@@ -11,11 +11,17 @@ API Java pública para que otros plugins consulten y administren los totems de `
 
 ## Uso desde otro plugin
 
-Descarga el archivo `zTotems-API-<version>.jar` desde **Releases** y añádelo al classpath de compilación de tu proyecto; no lo incluyas dentro del JAR de tu plugin. En Gradle:
+Puedes descargar `zTotems-API-<version>.jar` desde **Releases** o resolver la API desde JitPack. En cualquiera de los casos, añádela solo al classpath de compilación; no la incluyas dentro del JAR de tu plugin.
+
+El repositorio independiente en GitHub debe llamarse `ztotems-api`, para coincidir con el `artifactId` publicado. JitPack construye y publica el artefacto la primera vez que se solicita una versión etiquetada; no requiere subir el JAR manualmente.
 
 ```kotlin
+repositories {
+    maven { url = uri("https://jitpack.io") }
+}
+
 dependencies {
-    compileOnly(files("libs/zTotems-API-<version>.jar"))
+    compileOnly("com.github.yel-LDV:ztotems-api:v1.0.0")
 }
 ```
 
@@ -53,6 +59,14 @@ El JAR de API y su JAR de fuentes se generan en `build/libs/`. Para compilar con
 ```bash
 ./gradlew clean build -PpluginVersion=1.0.0
 ```
+
+La API también publica el componente Java mediante `maven-publish`. Para probar la publicación localmente:
+
+```bash
+./gradlew publishToMavenLocal -PpluginVersion=1.0.0
+```
+
+La publicación Maven incluye el JAR de fuentes. En una compilación local usa `mx.angelDL_.ztotems:ztotems-api:<version>` por defecto; JitPack inyecta el grupo `com.github.yel-LDV` y la versión de su tag (`v1.0.0` se publica como `1.0.0`).
 
 ## Releases y versión
 

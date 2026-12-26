@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    id("maven-publish")
 }
 
 repositories {
@@ -15,8 +16,10 @@ dependencies {
 }
 
 if (rootProject == project) {
-    group = "mx.angelDL_.ztotems"
-    version = providers.gradleProperty("pluginVersion").getOrElse("1.0.0")
+    group = providers.gradleProperty("group").getOrElse("mx.angelDL_.ztotems")
+    version = providers.gradleProperty("pluginVersion")
+        .orElse(providers.gradleProperty("version"))
+        .getOrElse("1.0.0")
 
     java {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -30,5 +33,16 @@ if (rootProject == project) {
 
     tasks.withType<Jar>().configureEach {
         archiveBaseName.set("zTotems-API")
+    }
+
+    publishing {
+        publications {
+            create<MavenPublication>("mavenJava") {
+                from(components["java"])
+                groupId = project.group.toString()
+                artifactId = "ztotems-api"
+                version = project.version.toString()
+            }
+        }
     }
 }
